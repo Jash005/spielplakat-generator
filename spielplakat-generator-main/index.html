@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="de" dir="ltr">
+    <head>
+        <meta charset="utf-8">
+        <meta name="description" content="#">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+        <link rel="stylesheet" href="../styleGesamt.css">
+        <title>Spielplakat Generator</title>
+
+        <!-- 
+            WIE FUNKTIONIERTS?
+            # auf der Startseite (index.php) können die Spieldaten (Datum, Uhrzeit, Gegner, Mannschaft) eingestellte werden
+            # mit dem Klick auf den Button "Bild generieren" werden die Formulardaten mittels PHP - GET übertragen (action Attribut im Formular)
+            # die Seite spielplakatAuswertung.php wird aufgerufen
+            # hier ist eine JS-Datei script/spielplakatAuswertung verlinkt, welches Skript die Formulardaten verarbeitet und das Bildmaterial aus dem Ordner img holt
+            # diese wertet die Formulardaten aus und erzeugt das Spielplakat auf einer Canvas
+            # Die erzeugte Canvas kann direkt betrachtet werden und mit dem Button "Bild herunterladen" gedownloded werden, das Bild wird niergens anderswo gespeichert
+        
+            Hinzufügen von mehr Gegnern
+            # in gegnerInformationen.json unten anhängen nach gleichem Schema und ID fortlaufend (Adress-, Namensinfo und Logos aus dem Internet von frei zugänglichen Websites; meistens Vereins Websites)
+            # in ./liga/h_landesliga_1.php: radio-container Boxen entsprechend anpassen. Achtung der value (siehe gegnerInformationen.json "abk" Attribut) und der Dateipfad zum Logo müssen korrekt sein. je nach Logofarbe und Design kann das inline style Attribut hinzugefügt werden
+
+            Hinzufügen von mehr Ligen/Teams
+            # in ./liga neue php datei erstellen (am besten eine bestehende kopieren und editieren). Dateiname anpassen.
+            # in ./liga/h_verbandsliga_1.php: radio-container Boxen entsprechend anpassen. Achtung der value (siehe gegnerInformationen.json "abk" Attribut) und der Dateipfad zum Logo müssen korrekt sein. je nach Logofarbe und Design kann das inline style Attribut hinzugefügt werden
+            # in spielplakatAuswertungSkript.js: Switch-Case Abfrage ergänzen mit Bezeichnungen die so auf dem fertigen Spielplakat verwendet werden (orientierung an bisherigen)
+            # in gegenerAuswahl.js: AJAX Anfragen an zwei Stellen anpassen und ein weiteren Case hinzufügen
+            # TIPP: Suche nach den geänderten Variablen und passe/ergänze an all diesen Stellen die Informationen an
+
+            Plakatvorlagen
+            # in ./template: jeweils die Spielplakat_Auswaerts.png und die Spielplakat_Heim.png anpassen mit dem eigenen Design. Dabei alle Grafik Elemente einfügen außer Datum, Spielbeginn und Liga (auch KEIN Patzhalter - diese werden automatisch gefüllt)
+            # in spielplakatAuswertungSkript.js: einmalig bei neuem Spielplakat die Positionen der einzufügenden Texte und den Style der Texte anpassen für die Canvas Leinwand (überwiegend die Variablen für Heim und Gast)
+            # x und y Variablen jeweils für die Positionierung auf der Canvas Leinwand. Und Schriftgrößen werden dort eingestellt wo .font steht als px Angabe.
+        -->
+
+    </head>
+    <body id="hauptseite">
+
+        <nav id="ersteZeile">
+            <span class="navElement"> Spielplakategenerator </span>
+            <span class="navElement"> buymeacoffee | <a href='../../help.html'> &quest; </a></span>
+        </nav>
+
+        <h1>Spielplakate Generator</h1>
+
+        <form action="./content/spielplakatAuswertungSite.php" method="get">
+            <fieldset>
+                <legend>Spieltag</legend>
+                <input name="datum" type="text" placeholder="DD.Monat" size="12">
+            </fieldset>
+
+
+            <fieldset>
+                <legend>Spielbeginn</legend>
+                <input name="beginn" type="text" placeholder="hh:mm" size="4">  Uhr
+            </fieldset>
+
+
+            <fieldset>
+                <legend>Liga</legend>
+                <select name="liga">
+                    <option value="BB_VL">1.Mannschaft - Verbandsliga</option>
+                    <option value="BBJ_LL">Jugend - Landesliga</option>
+                    <option value="PK">Pokalspiel</option>
+                </select>
+            </fieldset>
+
+
+            <fieldset>
+                <legend>Spielort</legend>
+                <select name="ort">
+                    <option value="heim">Heim</option>
+                    <option value="auswaerts">Auswärts</option>
+                </select>
+            </fieldset>
+        <br>
+
+        
+        
+        <!-- Anzeigemodus: Liste -->
+        <fieldset id="teamListe">
+            <legend>Gegner</legend>
+
+            <!-- Anzeigemodus umstellen -->
+            <input type="checkbox" id="anzeigemodi" name="anzeigemodi">
+            <label id="toggle-label" for="anzeigemodi">Ansicht ändern</label>
+
+
+		<select id="selectOption" name="selectOption">
+			<option value="alle">alle Vereine</option>
+			<option value="bb-vl1">Verbandsliga 1</option>
+			<option value="bb-j-ll1">Jugend Landesliga 1</option>
+		</select>
+
+
+
+            <div id="gegnerInhalt">
+                <script src="gegnerAuswahl.js" type="text/javascript"></script>
+            </div>
+                
+            </fieldset>  <!-- ENDE Gegnerauswahl -->
+        
+            <br>
+            <input type="submit" value="Bild generieren">
+        </form>
+
+
+        <div id="letzteZeile">Diese Website ist ein GitHub-Projekt (für das gesamte Projekt und das Repository wird keinerlei Haftung übernommen)</div>
+        
+    <!-- Working Time: 18h -->
+    </body>
+</html>
