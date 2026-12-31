@@ -1,0 +1,12 @@
+[
+    {
+        "id": "0",
+        "abk": "TEA",
+        "verein": "Vereins Stadt",
+        "name": "Vereins Name",
+        "strasse": "Musterstraße 23",
+        "ort": "12345 Musterstadt",
+        "src": "../img/Teamlogo.png"
+    },
+    // REVIEW: ergänzen mit weiteren Einträgen zu alle Teams aller Ligen, fortlaufende ID beachten
+]
